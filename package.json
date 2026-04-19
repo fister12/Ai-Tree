@@ -1,0 +1,24 @@
+{
+  "name": "tree-ai",
+  "version": "1.0.0",
+  "description": "Deterministic reflection tool based on a decision tree",
+  "main": "agent/index.ts",
+  "scripts": {
+    "start": "ts-node agent/index.ts",
+    "start:debug": "ts-node agent/index.ts --debug",
+    "validate": "ts-node agent/validate.ts",
+    "visualize": "ts-node agent/visualize.ts",
+    "build": "tsc"
+  },
+  "keywords": [
+    "deterministic",
+    "decision-tree"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.0"
+  }
+}

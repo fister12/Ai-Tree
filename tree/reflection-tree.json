@@ -1,0 +1,200 @@
+{
+  "start": {
+    "id": "start",
+    "type": "start",
+    "text": "Welcome to the reflection exercise.",
+    "target": "intro_bridge"
+  },
+  "intro_bridge": {
+    "id": "intro_bridge",
+    "type": "bridge",
+    "text": "You will answer five quick questions to shape a practical next step.",
+    "target": "q1_energy"
+  },
+  "q1_energy": {
+    "id": "q1_energy",
+    "type": "question",
+    "text": "How is your energy right now?",
+    "options": ["Drained", "Mixed", "Energized"],
+    "target": "d1_energy"
+  },
+  "d1_energy": {
+    "id": "d1_energy",
+    "type": "decision",
+    "text": "",
+    "rules": "answer=Drained|Mixed:ref_low_energy;answer=Energized:ref_high_energy"
+  },
+  "ref_low_energy": {
+    "id": "ref_low_energy",
+    "type": "reflection",
+    "text": "Your responses suggest this moment needs recovery before acceleration.",
+    "target": "q2_low_support",
+    "signal": "axis_energy:recovery"
+  },
+  "q2_low_support": {
+    "id": "q2_low_support",
+    "type": "question",
+    "text": "Do you have support available right now?",
+    "options": ["Yes, definitely", "Somewhat", "Not really"],
+    "target": "d2_low_support"
+  },
+  "d2_low_support": {
+    "id": "d2_low_support",
+    "type": "decision",
+    "text": "",
+    "rules": "answer=Yes, definitely|Somewhat:ref_low_support_available;answer=Not really:ref_low_support_missing"
+  },
+  "ref_low_support_available": {
+    "id": "ref_low_support_available",
+    "type": "reflection",
+    "text": "Support is present, so your plan can include shared accountability.",
+    "target": "q3_low_step",
+    "signal": "axis_support:connected"
+  },
+  "ref_low_support_missing": {
+    "id": "ref_low_support_missing",
+    "type": "reflection",
+    "text": "Limited support means your plan should stay small and self-protective.",
+    "target": "q3_low_step",
+    "signal": "axis_support:isolated"
+  },
+  "q3_low_step": {
+    "id": "q3_low_step",
+    "type": "question",
+    "text": "What is the most realistic next step?",
+    "options": ["Rest first", "Simplify task", "Ask for help"],
+    "target": "d3_low_step"
+  },
+  "d3_low_step": {
+    "id": "d3_low_step",
+    "type": "decision",
+    "text": "",
+    "rules": "answer=Rest first|Simplify task|Ask for help:bridge_low_plan"
+  },
+  "bridge_low_plan": {
+    "id": "bridge_low_plan",
+    "type": "bridge",
+    "text": "You have chosen a recovery-oriented action path.",
+    "target": "q4_time_window",
+    "signal": "axis_track:recovery"
+  },
+  "ref_high_energy": {
+    "id": "ref_high_energy",
+    "type": "reflection",
+    "text": "Your momentum is available, so the focus is channeling it intentionally.",
+    "target": "q2_high_focus",
+    "signal": "axis_energy:momentum"
+  },
+  "q2_high_focus": {
+    "id": "q2_high_focus",
+    "type": "question",
+    "text": "What is fueling your motivation most?",
+    "options": ["Internal satisfaction", "External recognition", "Both equally"],
+    "target": "d2_high_focus"
+  },
+  "d2_high_focus": {
+    "id": "d2_high_focus",
+    "type": "decision",
+    "text": "",
+    "rules": "answer=Internal satisfaction:ref_high_focus_internal;answer=External recognition|Both equally:ref_high_focus_external"
+  },
+  "ref_high_focus_internal": {
+    "id": "ref_high_focus_internal",
+    "type": "reflection",
+    "text": "Internal motivation can be stable when paired with a concrete milestone.",
+    "target": "q3_high_share",
+    "signal": "axis_focus:internal"
+  },
+  "ref_high_focus_external": {
+    "id": "ref_high_focus_external",
+    "type": "reflection",
+    "text": "External motivation works best when paired with clear expectations.",
+    "target": "q3_high_share",
+    "signal": "axis_focus:external"
+  },
+  "q3_high_share": {
+    "id": "q3_high_share",
+    "type": "question",
+    "text": "How broadly should you share this progress?",
+    "options": ["Keep it private", "Share with one person", "Share with the team"],
+    "target": "d3_high_share"
+  },
+  "d3_high_share": {
+    "id": "d3_high_share",
+    "type": "decision",
+    "text": "",
+    "rules": "answer=Keep it private|Share with one person|Share with the team:bridge_high_plan"
+  },
+  "bridge_high_plan": {
+    "id": "bridge_high_plan",
+    "type": "bridge",
+    "text": "You have chosen a momentum-oriented action path.",
+    "target": "q4_time_window",
+    "signal": "axis_track:momentum"
+  },
+  "q4_time_window": {
+    "id": "q4_time_window",
+    "type": "question",
+    "text": "When will you take the first concrete step?",
+    "options": ["In the next hour", "Later today", "This week"],
+    "target": "d4_time_window"
+  },
+  "d4_time_window": {
+    "id": "d4_time_window",
+    "type": "decision",
+    "text": "",
+    "rules": "answer=In the next hour|Later today:ref_time_short;answer=This week:ref_time_long"
+  },
+  "ref_time_short": {
+    "id": "ref_time_short",
+    "type": "reflection",
+    "text": "Short windows preserve urgency. Keep scope tiny and measurable.",
+    "target": "q5_confidence",
+    "signal": "axis_pacing:fast"
+  },
+  "ref_time_long": {
+    "id": "ref_time_long",
+    "type": "reflection",
+    "text": "Longer windows reduce pressure. Add a checkpoint so momentum does not fade.",
+    "target": "q5_confidence",
+    "signal": "axis_pacing:steady"
+  },
+  "q5_confidence": {
+    "id": "q5_confidence",
+    "type": "question",
+    "text": "How confident are you about following through?",
+    "options": ["1 - Low", "2 - Wobbly", "3 - Stable", "4 - High"],
+    "target": "d5_confidence"
+  },
+  "d5_confidence": {
+    "id": "d5_confidence",
+    "type": "decision",
+    "text": "",
+    "rules": "answer=1 - Low|2 - Wobbly:ref_conf_low;answer=3 - Stable|4 - High:ref_conf_high"
+  },
+  "ref_conf_low": {
+    "id": "ref_conf_low",
+    "type": "reflection",
+    "text": "Lower confidence is normal; choose one friction you can remove now.",
+    "target": "summary_reflection",
+    "signal": "axis_confidence:building"
+  },
+  "ref_conf_high": {
+    "id": "ref_conf_high",
+    "type": "reflection",
+    "text": "High confidence is useful; lock it in with a calendar commitment.",
+    "target": "summary_reflection",
+    "signal": "axis_confidence:strong"
+  },
+  "summary_reflection": {
+    "id": "summary_reflection",
+    "type": "summary",
+    "text": "Reflection complete. Energy trend: {axis_energy.dominant}. Pace trend: {axis_pacing.dominant}. Confidence trend: {axis_confidence.dominant}. You began with '{q1_energy.answer}' and committed to act '{q4_time_window.answer}'. Final confidence: {q5_confidence.answer}.",
+    "target": "end"
+  },
+  "end": {
+    "id": "end",
+    "type": "end",
+    "text": "Thank you for participating. Keep your next step visible and specific."
+  }
+}
